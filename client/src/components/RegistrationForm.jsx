@@ -63,7 +63,7 @@ const RegistrationForm = () => {
 
     return newErrors;
   };
-
+const API_URL = import.meta.env.VITE_API_URL;
   const handleSubmit = async (e) => {
   e.preventDefault();
 
@@ -79,7 +79,7 @@ const RegistrationForm = () => {
     setErrors({});
     setSuccessMessage("");
 
-    const response = await fetch("http://localhost:5000/api/enquiry", {
+    const response = await fetch(API_URL, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
